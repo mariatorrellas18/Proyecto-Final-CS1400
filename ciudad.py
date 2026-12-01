@@ -12,12 +12,13 @@ class Ciudad:
     """
 
     # Constructor de la clase
-    def __init__(self, nombre, pais, latitud, longitud):
+    def __init__(self, nombre, pais, latitud, longitud, timezone=None):
         """Inicializa los atributos de una ciudad."""
         self.nombre = nombre
         self.pais = pais
         self.latitud = latitud
         self.longitud = longitud
+        self.timezone = timezone
 
     # Metodo para mostrar la informacion de la ciudad
     def __str__(self):

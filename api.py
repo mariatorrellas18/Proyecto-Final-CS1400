@@ -47,11 +47,12 @@ def obtener_coordenadas(nombre_ciudad):
 
         # Guardar la informacion de la ciudad
         info_lugar = {
-            "nombre": lugar["name"],
-            "pais": lugar["country"],
-            "lat": lugar["latitude"],
-            "lon": lugar["longitude"]
-        }
+    "nombre": lugar["name"],
+    "pais": lugar["country"],
+    "lat": lugar["latitude"],
+    "lon": lugar["longitude"],
+    "timezone": lugar["timezone"]
+}
 
         # Devolver los datos al programa principal
         return info_lugar

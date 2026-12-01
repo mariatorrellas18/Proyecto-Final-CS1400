@@ -10,6 +10,7 @@ Bienvenida a nuestro proyecto final de CS1400, donde exploraremos y aplicaremos 
 
 from api import obtener_coordenadas
 from ciudad import Ciudad
+from horarios import calcular_diferencia_horaria
 
 
 # Velocidades promedio para estimar los tiempos de viaje
@@ -25,7 +26,8 @@ def mostrar_menu():
     print("\n=== Calculadora de Distancias ===")
     print("¡Bienvenida turista, comencemos nuestra aventura!")
     print("1. Calcular distancia")
-    print("2. Salir")
+    print("2. Diferencia horaria")
+    print("3. Salir")
 
 
 # Funcion para pedir la ciudad de origen o destino
@@ -66,23 +68,6 @@ def consultar_ciudad(mensaje):
     except ValueError as error:
         print(f"Error en los datos de la API: {error}")
         return None
-
-
-    while True:
-        ciudad = pedir_ciudad(mensaje)
-
-        try:
-            datos = obtener_coordenadas(ciudad)
-
-            if datos is not None:
-                return datos
-            else:
-                print("Ciudad no encontrada. Intenta con otra ciudad.")
-
-        except (ConnectionError, ValueError) as error:
-            print(f"Error: {error}")
-            return None
-
 
 # Funcion para seleccionar la unidad
 def pedir_unidad():
@@ -140,6 +125,48 @@ def mostrar_coordenadas(origen, destino):
         f"Destino: {destino['nombre']}, {destino['pais']} "
         f"-> lat {destino['lat']:.4f}, lon {destino['lon']:.4f}"
     )
+
+    
+# Extension 1: Diferencia horaria
+def mostrar_diferencia_horaria():
+    """
+    Consulta dos ciudades y muestra la hora local
+    y la diferencia horaria entre ambas.
+    """
+
+    print("\n--- Diferencia horaria ---")
+
+    # Consultar la ciudad de origen
+    datos_origen = consultar_ciudad("Ciudad de origen: ")
+
+    if datos_origen is None:
+        return
+
+    # Consultar la ciudad de destino
+    datos_destino = consultar_ciudad("Ciudad de destino: ")
+
+    if datos_destino is None:
+        return
+
+    # Crear los objetos Ciudad con su zona horaria
+    origen = Ciudad(
+        datos_origen["nombre"],
+        datos_origen["pais"],
+        datos_origen["lat"],
+        datos_origen["lon"],
+        datos_origen.get("timezone")
+    )
+
+    destino = Ciudad(
+        datos_destino["nombre"],
+        datos_destino["pais"],
+        datos_destino["lat"],
+        datos_destino["lon"],
+        datos_destino.get("timezone")
+    )
+
+    # Mostrar la diferencia horaria
+    calcular_diferencia_horaria(origen, destino)
 
 
 # Funcion principal del programa
@@ -249,6 +276,9 @@ def main():
 
 
         elif opcion == "2":
+            mostrar_diferencia_horaria()
+
+        elif opcion == "3":
             print("\n¡Gracias por usar nuestra calculadora!")
             print("¡Buen viaje turista!")
             break
